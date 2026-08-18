@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/Layout.tsx","./src/components/StatCard.tsx","./src/pages/AdminPage.tsx","./src/pages/AgentPage.tsx","./src/pages/AnalyticsPage.tsx","./src/pages/ConstructorPage.tsx","./src/pages/DraftsPage.tsx","./src/pages/HomePage.tsx","./src/pages/ProfilePage.tsx"],"errors":true,"version":"5.8.3"}

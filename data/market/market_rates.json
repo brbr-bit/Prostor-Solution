@@ -1,0 +1,86 @@
+{
+  "version": "2026-08-18",
+  "currency": "RUB",
+  "disclaimer": "Ориентировочная оценка для предварительного бюджетирования. Не является офертой, НМЦК или официальной расценкой нефтегазовой компании.",
+  "labor_day_rates": {
+    "L2": 35000,
+    "L3": 50000,
+    "L4": 70000,
+    "L5": 95000
+  },
+  "labor_hour_rate": 6500,
+  "laboratory": {
+    "routine_sample": 45000,
+    "advanced_sample": 95000,
+    "pvt_sample": 180000,
+    "core_meter": 65000,
+    "thin_section": 28000,
+    "logistics_base": 85000
+  },
+  "template_base": {
+    "reserves_recalculation": 3600000,
+    "opz": 2400000,
+    "ptd": 3200000,
+    "completion_concept": 3800000,
+    "development_concept": 4400000,
+    "geology_concept": 4200000,
+    "facilities_concept": 5200000,
+    "high_risk_support": 1900000,
+    "ptd_do": 3200000,
+    "ptd_nng": 3200000
+  },
+  "factors": {
+    "each_extra_stage": 0.08,
+    "requires_2d_model": 0.1,
+    "requires_3d_model": 0.25,
+    "state_expertise": 0.18,
+    "gkz_required": 0.18,
+    "economic_evaluation": 0.12,
+    "capex_or_opex": 0.12,
+    "site_visit": 0.15,
+    "field_support": 0.18,
+    "high_viscosity": 0.2,
+    "pickup_required": 0.08,
+    "arctic_region": 0.22,
+    "urgency_medium": 0.15,
+    "urgency_high": 0.3,
+    "incomplete_source_data": 0.1
+  },
+  "market_references": [
+    {
+      "title": "Текущие закупки группы «Газпром нефть»",
+      "source": "Газпром нефть",
+      "url": "https://zakupki.gazprom-neft.ru/tenderix/",
+      "amount": null,
+      "note": "Официальный реестр закупок. По ряду профильных работ цена в открытой карточке не раскрывается; используется как источник структуры предмета закупки, а не как тариф."
+    },
+    {
+      "title": "Исследование рынка: лабораторные исследования керна",
+      "source": "ООО «Газпромнефть НТЦ»",
+      "url": "https://zakupki.gazprom-neft.ru/tenderix/view.php?ID=40284",
+      "amount": null,
+      "note": "Профильная закупка подтверждает рыночный характер услуги; открытая карточка не содержит пригодной для единичного расчёта ставки."
+    },
+    {
+      "title": "Рутинные исследования керна для ООО ЗН НТЦ",
+      "source": "РосТендер / данные закупки",
+      "url": "https://rostender.info/category/tendery-na-otbor-i-issledovanie-kerna",
+      "amount": 4918711,
+      "note": "Начальная цена закупки, опубликованной 08.07.2026. Используется только как верхнеуровневая калибровка комплекса работ, не как цена за один образец."
+    },
+    {
+      "title": "Тендеры Группы «ЛУКОЙЛ»",
+      "source": "ПАО «ЛУКОЙЛ»",
+      "url": "https://lukoil.ru/Company/Tendersandauctions/Tenders/TendersofLukoilgroup",
+      "amount": null,
+      "note": "Официальный реестр тендеров. Используется для проверки актуальности видов работ; точная стоимость определяется документацией конкретной закупки."
+    },
+    {
+      "title": "Цены на геологические работы",
+      "source": "АИС-Групп",
+      "url": "https://www.ais-geo.com/tseny/",
+      "amount": 350000,
+      "note": "Публичный российский прайс: оценка и подсчёт запасов твёрдых полезных ископаемых — от 350 тыс. ₽; служит нижним рыночным ориентиром для менее сложных геологических задач."
+    }
+  ]
+}

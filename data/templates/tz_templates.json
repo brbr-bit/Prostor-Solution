@@ -1,0 +1,3709 @@
+[
+  {
+    "id": "reserves_recalculation",
+    "name": "Пересчёт запасов месторождения (проектно-технический документ)",
+    "aliases": [
+      "подсчет запасов",
+      "пересчет запасов",
+      "ПЗ",
+      "запасы",
+      "оценить запасы"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «Приложение 1. ТЗ (ПЗ Нового м-я).docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "Приложение 1. ТЗ (ПЗ Нового м-я).docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Цель и основание",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "goal",
+            "label": "Цель работ",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "reason",
+            "label": "Основание для пересчёта / новые данные",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "reserves_date",
+            "label": "Дата состояния запасов",
+            "type": "date",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "scope",
+        "title": "Объект и периметр",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "object_name",
+            "label": "Месторождение / объект",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "license_area",
+            "label": "Лицензионный участок",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "productive_layers",
+            "label": "Продуктивные пласты / объекты подсчёта",
+            "type": "textarea",
+            "required": false
+          },
+          {
+            "key": "work_location",
+            "label": "Место выполнения работ",
+            "type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "models",
+        "title": "Моделирование и методика",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "requires_2d_model",
+            "label": "Требуется 2D модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "requires_3d_model",
+            "label": "Требуется 3D геологическая модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "model_software",
+            "label": "ПО для геологической модели",
+            "type": "select",
+            "required": false,
+            "options": [
+              "tNavigator",
+              "Petrel",
+              "Isoline",
+              "Другое / согласовать"
+            ]
+          },
+          {
+            "key": "gkz_required",
+            "label": "Требуется защита в ФБУ ГКЗ",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Дата начала",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Дата окончания",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Исходные данные от Заказчика",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Действующие отчёты ПЗ/ОПЗ",
+              "ГИС и РИГИС",
+              "Керн и лабораторные исследования",
+              "Испытания и ГДИС",
+              "2D/3D сейсморазведка",
+              "Действующая 3D геологическая модель",
+              "Данные по новым скважинам",
+              "Балансовые запасы"
+            ]
+          },
+          {
+            "key": "source_data_comment",
+            "label": "Дополнительные требования к исходным данным",
+            "type": "textarea",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы работ",
+        "weight": 20,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Выбранные этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Формирование базы данных и контроль качества",
+              "Литолого-стратиграфическая корреляция и РИГИС",
+              "Анализ сейсморазведки",
+              "Построение 3D геологической модели",
+              "Построение 2D модели и подсчёт запасов",
+              "Подготовка отчёта ПЗ и согласование на НТС",
+              "Экспертиза и защита в ФБУ ГКЗ"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Результаты и документация",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Ожидаемые результаты",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы передачи материалов",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "DOCX",
+              "XLSX",
+              "PDF",
+              "PPTX",
+              "CSV",
+              "LAS",
+              "SEG-Y",
+              "Petrel",
+              "tNavigator",
+              "Isoline"
+            ]
+          },
+          {
+            "key": "requirements",
+            "label": "Дополнительные требования",
+            "type": "textarea",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Формирование базы данных и контроль качества",
+      "Литолого-стратиграфическая корреляция и РИГИС",
+      "Анализ сейсморазведки",
+      "Построение 3D геологической модели",
+      "Построение 2D модели и подсчёт запасов",
+      "Подготовка отчёта ПЗ и согласование на НТС",
+      "Экспертиза и защита в ФБУ ГКЗ"
+    ],
+    "recommended_source_data": [
+      "Действующие отчёты ПЗ/ОПЗ",
+      "ГИС и РИГИС",
+      "Керн и лабораторные исследования",
+      "Испытания и ГДИС",
+      "2D/3D сейсморазведка",
+      "Действующая 3D геологическая модель",
+      "Данные по новым скважинам",
+      "Балансовые запасы"
+    ],
+    "rules": [
+      {
+        "id": "REQ-OBJECT",
+        "severity": "blocker",
+        "message": "Не указан объект работ.",
+        "kind": "required",
+        "field": "object_name"
+      },
+      {
+        "id": "REQ-SOURCE",
+        "severity": "high",
+        "message": "Не определён комплект исходных данных.",
+        "kind": "required",
+        "field": "source_data"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Дата окончания должна быть позже даты начала.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      },
+      {
+        "id": "3D-SOURCE",
+        "severity": "high",
+        "message": "Для 3D-модели необходимы ГИС/РИГИС или действующая геологическая модель.",
+        "kind": "boolean_requires_any",
+        "flag": "requires_3d_model",
+        "field": "source_data",
+        "values": [
+          "ГИС и РИГИС",
+          "Действующая 3D геологическая модель"
+        ]
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 1
+  },
+  {
+    "id": "opz",
+    "name": "Проектно-технический документ / оперативный подсчёт запасов УВС",
+    "aliases": [
+      "ОПЗ",
+      "оперативный подсчет",
+      "оперативное изменение состояния запасов"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «Приложение 3. ТЗ ПТД_ОПЗ УВС Песц НГКМ.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "Приложение 3. ТЗ ПТД_ОПЗ УВС Песц НГКМ.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Причина и цель ОПЗ",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "goal",
+            "label": "Цель ОПЗ",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "change_reason",
+            "label": "Причина оперативного изменения запасов",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "new_wells_count",
+            "label": "Количество новых скважин",
+            "type": "number",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "scope",
+        "title": "Объект и залежи",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "object_name",
+            "label": "Месторождение",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "deposits",
+            "label": "Залежи / продуктивные пласты",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "contacts_update",
+            "label": "Требуется переобоснование ВНК / ГНК / ГВК",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "geodata",
+        "title": "Новые геолого-геофизические данные",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "gis_processing",
+            "label": "Нужна обработка/интерпретация ГИС новых скважин",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "seismic_update",
+            "label": "Нужна актуализация сейсмогеологической модели",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "requires_3d_model",
+            "label": "Актуализировать 3D геологическую модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "requires_2d_model",
+            "label": "Актуализировать 2D геологическую модель",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Дата начала",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Дата окончания",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Доступные материалы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Отчёты ПЗ/ОПЗ",
+              "ГИС новых скважин",
+              "Керн и лабораторные исследования",
+              "Испытания / опробования",
+              "2D/3D сейсмика",
+              "3D геологическая модель",
+              "Государственный баланс запасов",
+              "Паспорт месторождения"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы ОПЗ",
+        "weight": 20,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Формирование базы и интерпретация ГИС",
+              "Анализ сейсморазведки",
+              "Актуализация 2D/3D моделей",
+              "Оперативный подсчёт запасов",
+              "Оформление отчёта ОПЗ",
+              "Согласование на НТС Заказчика",
+              "Передача и защита в ФБУ ГКЗ",
+              "Актуализация паспорта месторождения"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Результаты",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Итоговый комплект",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "DOCX",
+              "XLSX",
+              "PDF",
+              "PPTX",
+              "CSV",
+              "LAS",
+              "SEG-Y",
+              "Petrel",
+              "tNavigator",
+              "Isoline"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Формирование базы и интерпретация ГИС",
+      "Анализ сейсморазведки",
+      "Актуализация 2D/3D моделей",
+      "Оперативный подсчёт запасов",
+      "Оформление отчёта ОПЗ",
+      "Согласование на НТС Заказчика",
+      "Передача и защита в ФБУ ГКЗ"
+    ],
+    "recommended_source_data": [
+      "Отчёты ПЗ/ОПЗ",
+      "ГИС новых скважин",
+      "Испытания / опробования",
+      "2D/3D сейсмика",
+      "3D геологическая модель",
+      "Государственный баланс запасов"
+    ],
+    "rules": [
+      {
+        "id": "REQ-OBJECT",
+        "severity": "blocker",
+        "message": "Не указано месторождение.",
+        "kind": "required",
+        "field": "object_name"
+      },
+      {
+        "id": "REQ-DEPOSITS",
+        "severity": "high",
+        "message": "Не определены залежи / продуктивные пласты.",
+        "kind": "required",
+        "field": "deposits"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 2
+  },
+  {
+    "id": "ptd",
+    "name": "Проектно-технический документ",
+    "aliases": [
+      "ПТД",
+      "технологический проект разработки",
+      "технологическая схема разработки",
+      "проект разработки"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «Прил 1_ТЗ_ПТД.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "Прил 1_ТЗ_ПТД.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Тип и цели ПТД",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "ptd_type",
+            "label": "Вид ПТД",
+            "type": "select",
+            "required": true,
+            "options": [
+              "ППЭ / дополнение",
+              "ТСР / дополнение",
+              "ТПР / дополнение",
+              "ПТД ТРИЗ"
+            ]
+          },
+          {
+            "key": "goal",
+            "label": "Цели проектирования",
+            "type": "textarea",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "scope",
+        "title": "Периметр проектирования",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "object_name",
+            "label": "Месторождение",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "license_area",
+            "label": "Лицензионный участок",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "exploitation_objects",
+            "label": "Эксплуатационные объекты",
+            "type": "textarea",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "modeling",
+        "title": "Модели и варианты разработки",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "requires_gm",
+            "label": "Актуализировать 3D геологическую модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "requires_gdm",
+            "label": "Актуализировать гидродинамическую модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "development_options",
+            "label": "Количество вариантов разработки",
+            "type": "number",
+            "required": false
+          },
+          {
+            "key": "economic_evaluation",
+            "label": "Требуется технико-экономическая оценка",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "model_software",
+            "label": "ПО моделирования",
+            "type": "multiselect",
+            "required": false,
+            "options": [
+              "tNavigator",
+              "Petrel",
+              "Eclipse",
+              "Другое"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "approvals",
+        "title": "Согласования",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "nts_required",
+            "label": "НТС Заказчика",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "state_expertise",
+            "label": "Государственная экспертиза",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "ckr_required",
+            "label": "Защита в ЦКР Роснедр по УВС",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Дата начала",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Дата окончания",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Материалы Заказчика",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Действующий проектный документ",
+              "3D ГМ",
+              "ГДМ",
+              "ГИС / РИГИС",
+              "Керн",
+              "ГДИС / ПГИ",
+              "Данные разработки и добычи",
+              "Сейсмика",
+              "Сведения о запасах"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы ПТД",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Предпроектная подготовка и построение ГМ",
+              "Анализ разработки и выделение ЭО",
+              "Построение/адаптация ГДМ",
+              "Расчёт технологических показателей",
+              "Технико-экономическая оценка вариантов",
+              "Подготовка смежных разделов ПТД",
+              "Оформление и НТС",
+              "Госэкспертиза и защита в ЦКР"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Результаты",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Итоговый результат",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "DOCX",
+              "XLSX",
+              "PDF",
+              "PPTX",
+              "CSV",
+              "LAS",
+              "SEG-Y",
+              "Petrel",
+              "tNavigator",
+              "Isoline"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Предпроектная подготовка и построение ГМ",
+      "Анализ разработки и выделение ЭО",
+      "Построение/адаптация ГДМ",
+      "Расчёт технологических показателей",
+      "Технико-экономическая оценка вариантов",
+      "Подготовка смежных разделов ПТД",
+      "Оформление и НТС",
+      "Госэкспертиза и защита в ЦКР"
+    ],
+    "recommended_source_data": [
+      "Действующий проектный документ",
+      "3D ГМ",
+      "ГДМ",
+      "ГИС / РИГИС",
+      "Керн",
+      "ГДИС / ПГИ",
+      "Данные разработки и добычи",
+      "Сейсмика",
+      "Сведения о запасах"
+    ],
+    "rules": [
+      {
+        "id": "REQ-PTD",
+        "severity": "blocker",
+        "message": "Не выбран вид ПТД.",
+        "kind": "required",
+        "field": "ptd_type"
+      },
+      {
+        "id": "REQ-OBJECT",
+        "severity": "blocker",
+        "message": "Не указано месторождение.",
+        "kind": "required",
+        "field": "object_name"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 3
+  },
+  {
+    "id": "ptd_do",
+    "name": "Дополнение к технологическому проекту разработки месторождения (ПТД, шаблон ДО)",
+    "aliases": [
+      "ПТД",
+      "технологический проект разработки",
+      "технологическая схема разработки",
+      "проект разработки"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «Приложение 1. ТЗ (шаблон ПТД ДО)_2026.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "Приложение 1. ТЗ (шаблон ПТД ДО)_2026.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Тип и цели ПТД",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "ptd_type",
+            "label": "Уточнение вида проектного документа",
+            "type": "select",
+            "required": false,
+            "options": [
+              "ППЭ / дополнение",
+              "ТСР / дополнение",
+              "ТПР / дополнение",
+              "ПТД ТРИЗ"
+            ]
+          },
+          {
+            "key": "goal",
+            "label": "Цели проектирования",
+            "type": "textarea",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "scope",
+        "title": "Периметр проектирования",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "object_name",
+            "label": "Месторождение",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "license_area",
+            "label": "Лицензионный участок",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "exploitation_objects",
+            "label": "Эксплуатационные объекты",
+            "type": "textarea",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "modeling",
+        "title": "Модели и варианты разработки",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "requires_gm",
+            "label": "Актуализировать 3D геологическую модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "requires_gdm",
+            "label": "Актуализировать гидродинамическую модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "development_options",
+            "label": "Количество вариантов разработки",
+            "type": "number",
+            "required": false
+          },
+          {
+            "key": "economic_evaluation",
+            "label": "Требуется технико-экономическая оценка",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "model_software",
+            "label": "ПО моделирования",
+            "type": "multiselect",
+            "required": false,
+            "options": [
+              "tNavigator",
+              "Petrel",
+              "Eclipse",
+              "Другое"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "approvals",
+        "title": "Согласования",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "nts_required",
+            "label": "НТС Заказчика",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "state_expertise",
+            "label": "Государственная экспертиза",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "ckr_required",
+            "label": "Защита в ЦКР Роснедр по УВС",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Дата начала",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Дата окончания",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Материалы Заказчика",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Действующий проектный документ",
+              "3D ГМ",
+              "ГДМ",
+              "ГИС / РИГИС",
+              "Керн",
+              "ГДИС / ПГИ",
+              "Данные разработки и добычи",
+              "Сейсмика",
+              "Сведения о запасах"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы ПТД",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Предпроектная подготовка и построение ГМ",
+              "Анализ разработки и выделение ЭО",
+              "Построение/адаптация ГДМ",
+              "Расчёт технологических показателей",
+              "Технико-экономическая оценка вариантов",
+              "Подготовка смежных разделов ПТД",
+              "Оформление и НТС",
+              "Госэкспертиза и защита в ЦКР"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Результаты",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Итоговый результат",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "DOCX",
+              "XLSX",
+              "PDF",
+              "PPTX",
+              "CSV",
+              "LAS",
+              "SEG-Y",
+              "Petrel",
+              "tNavigator",
+              "Isoline"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Предпроектная подготовка и построение ГМ",
+      "Анализ разработки и выделение ЭО",
+      "Построение/адаптация ГДМ",
+      "Расчёт технологических показателей",
+      "Технико-экономическая оценка вариантов",
+      "Подготовка смежных разделов ПТД",
+      "Оформление и НТС",
+      "Госэкспертиза и защита в ЦКР"
+    ],
+    "recommended_source_data": [
+      "Действующий проектный документ",
+      "3D ГМ",
+      "ГДМ",
+      "ГИС / РИГИС",
+      "Керн",
+      "ГДИС / ПГИ",
+      "Данные разработки и добычи",
+      "Сейсмика",
+      "Сведения о запасах"
+    ],
+    "rules": [
+      {
+        "id": "REQ-PTD",
+        "severity": "blocker",
+        "message": "Не выбран вид ПТД.",
+        "kind": "required",
+        "field": "ptd_type"
+      },
+      {
+        "id": "REQ-OBJECT",
+        "severity": "blocker",
+        "message": "Не указано месторождение.",
+        "kind": "required",
+        "field": "object_name"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 4
+  },
+  {
+    "id": "ptd_nng",
+    "name": "Дополнение к технологическому проекту разработки месторождения (ПТД, шаблон ННГ)",
+    "aliases": [
+      "ПТД",
+      "технологический проект разработки",
+      "технологическая схема разработки",
+      "проект разработки"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «Приложение 1. ТЗ (шаблон ПТД ННГ)_2026.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "Приложение 1. ТЗ (шаблон ПТД ННГ)_2026.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Тип и цели ПТД",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "ptd_type",
+            "label": "Уточнение вида проектного документа",
+            "type": "select",
+            "required": false,
+            "options": [
+              "ППЭ / дополнение",
+              "ТСР / дополнение",
+              "ТПР / дополнение",
+              "ПТД ТРИЗ"
+            ]
+          },
+          {
+            "key": "goal",
+            "label": "Цели проектирования",
+            "type": "textarea",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "scope",
+        "title": "Периметр проектирования",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "object_name",
+            "label": "Месторождение",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "license_area",
+            "label": "Лицензионный участок",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "exploitation_objects",
+            "label": "Эксплуатационные объекты",
+            "type": "textarea",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "modeling",
+        "title": "Модели и варианты разработки",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "requires_gm",
+            "label": "Актуализировать 3D геологическую модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "requires_gdm",
+            "label": "Актуализировать гидродинамическую модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "development_options",
+            "label": "Количество вариантов разработки",
+            "type": "number",
+            "required": false
+          },
+          {
+            "key": "economic_evaluation",
+            "label": "Требуется технико-экономическая оценка",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "model_software",
+            "label": "ПО моделирования",
+            "type": "multiselect",
+            "required": false,
+            "options": [
+              "tNavigator",
+              "Petrel",
+              "Eclipse",
+              "Другое"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "approvals",
+        "title": "Согласования",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "nts_required",
+            "label": "НТС Заказчика",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "state_expertise",
+            "label": "Государственная экспертиза",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "ckr_required",
+            "label": "Защита в ЦКР Роснедр по УВС",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Дата начала",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Дата окончания",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Материалы Заказчика",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Действующий проектный документ",
+              "3D ГМ",
+              "ГДМ",
+              "ГИС / РИГИС",
+              "Керн",
+              "ГДИС / ПГИ",
+              "Данные разработки и добычи",
+              "Сейсмика",
+              "Сведения о запасах"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы ПТД",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Предпроектная подготовка и построение ГМ",
+              "Анализ разработки и выделение ЭО",
+              "Построение/адаптация ГДМ",
+              "Расчёт технологических показателей",
+              "Технико-экономическая оценка вариантов",
+              "Подготовка смежных разделов ПТД",
+              "Оформление и НТС",
+              "Госэкспертиза и защита в ЦКР"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Результаты",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Итоговый результат",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "DOCX",
+              "XLSX",
+              "PDF",
+              "PPTX",
+              "CSV",
+              "LAS",
+              "SEG-Y",
+              "Petrel",
+              "tNavigator",
+              "Isoline"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Предпроектная подготовка и построение ГМ",
+      "Анализ разработки и выделение ЭО",
+      "Построение/адаптация ГДМ",
+      "Расчёт технологических показателей",
+      "Технико-экономическая оценка вариантов",
+      "Подготовка смежных разделов ПТД",
+      "Оформление и НТС",
+      "Госэкспертиза и защита в ЦКР"
+    ],
+    "recommended_source_data": [
+      "Действующий проектный документ",
+      "3D ГМ",
+      "ГДМ",
+      "ГИС / РИГИС",
+      "Керн",
+      "ГДИС / ПГИ",
+      "Данные разработки и добычи",
+      "Сейсмика",
+      "Сведения о запасах"
+    ],
+    "rules": [
+      {
+        "id": "REQ-PTD",
+        "severity": "blocker",
+        "message": "Не выбран вид ПТД.",
+        "kind": "required",
+        "field": "ptd_type"
+      },
+      {
+        "id": "REQ-OBJECT",
+        "severity": "blocker",
+        "message": "Не указано месторождение.",
+        "kind": "required",
+        "field": "object_name"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 5
+  },
+  {
+    "id": "completion_concept",
+    "name": "Научно-техническая поддержка строительства скважин / интегрированный концепт заканчивания",
+    "aliases": [
+      "концепт заканчивания",
+      "геомеханика бурения",
+      "окно бурового раствора",
+      "высокорисковые кустовые площадки"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «ТЗ Интегрированный концепт заканчивания.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "ТЗ Интегрированный концепт заканчивания.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Цель геомеханического сопровождения",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "goal",
+            "label": "Цель работ",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "object_name",
+            "label": "Месторождение",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "target_layers",
+            "label": "Целевые пласты",
+            "type": "textarea",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "wells",
+        "title": "Скважины и кустовые площадки",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "cluster_sites_count",
+            "label": "Количество кустовых площадок",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "well_count",
+            "label": "Количество проектных скважин",
+            "type": "number",
+            "required": false
+          },
+          {
+            "key": "well_profiles_available",
+            "label": "Проектные профили скважин доступны",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "well_types",
+            "label": "Типы скважин",
+            "type": "multiselect",
+            "required": false,
+            "options": [
+              "ННС",
+              "ГС",
+              "МГРП",
+              "Иное"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "risks",
+        "title": "Геомеханические риски",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "risk_focus",
+            "label": "Какие риски требуется оценить",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Обрушение ствола",
+              "Поглощения",
+              "ГРП / разрыв пласта",
+              "Несовместимые интервалы бурения",
+              "Плотность бурового раствора",
+              "Осложнения по аналогам"
+            ]
+          },
+          {
+            "key": "incident_analysis",
+            "label": "Нужно расследование аварий/инцидентов",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Материалы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "3D геологическая модель Petrel",
+              "ГИС / РИГИС / инклинометрия",
+              "Керн и геомеханические исследования",
+              "ГТИ и рапорта бурения",
+              "ГДИС / ПГИ",
+              "Пластовые давления",
+              "2D/3D сейсмика и ВСП",
+              "Проект на бурение и конструкция скважины"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки и выдача материалов",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Начало",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Окончание",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "days_before_drilling",
+            "label": "За сколько дней до бурения выдать рекомендации",
+            "type": "number",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы",
+        "weight": 20,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы работ",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Сбор и анализ данных",
+              "Ретроспективный анализ осложнений",
+              "Построение 1D геомеханических моделей",
+              "Актуализация на новые скважины",
+              "Расчёт окна бурового раствора",
+              "Рекомендации по безопасному бурению",
+              "Рекомендации по комплексу ГИС"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Выходные материалы",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Результаты",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "PPTX",
+              "PDF",
+              "XLSX",
+              "CSV"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Сбор и анализ данных",
+      "Ретроспективный анализ осложнений",
+      "Построение 1D геомеханических моделей",
+      "Расчёт окна бурового раствора",
+      "Рекомендации по безопасному бурению"
+    ],
+    "recommended_source_data": [
+      "3D геологическая модель Petrel",
+      "ГИС / РИГИС / инклинометрия",
+      "Керн и геомеханические исследования",
+      "ГТИ и рапорта бурения",
+      "Пластовые давления",
+      "Проект на бурение и конструкция скважины"
+    ],
+    "rules": [
+      {
+        "id": "REQ-WELLS",
+        "severity": "high",
+        "message": "Не указано количество кустовых площадок.",
+        "kind": "required",
+        "field": "cluster_sites_count"
+      },
+      {
+        "id": "REQ-RISKS",
+        "severity": "high",
+        "message": "Не определены геомеханические риски.",
+        "kind": "required",
+        "field": "risk_focus"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 6
+  },
+  {
+    "id": "development_concept",
+    "name": "Повышение эффективности разработки месторождения / интегрированный концепт развития",
+    "aliases": [
+      "концепт развития",
+      "геомеханическая модель",
+      "ГРП",
+      "повышение эффективности разработки"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «ТЗ Интегрированный концепт развития.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "ТЗ Интегрированный концепт развития.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Цель проекта",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "goal",
+            "label": "Цель работ",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "object_name",
+            "label": "Месторождение / участок",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "target_horizons",
+            "label": "Целевые горизонты",
+            "type": "textarea",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "grp",
+        "title": "ГРП и скважины",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "target_well",
+            "label": "Целевая скважина для ГРП",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "grp_design_required",
+            "label": "Требуется разработка дизайна ГРП",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "field_support_required",
+            "label": "Требуется полевое сопровождение ГРП",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "field_support_days",
+            "label": "Продолжительность полевого сопровождения, сут.",
+            "type": "number",
+            "required": false,
+            "show_if": {
+              "field": "field_support_required",
+              "equals": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "models",
+        "title": "Моделирование",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "geology_concept",
+            "label": "Нужен концепт геологии",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "sector_model",
+            "label": "Нужна секторная геологическая модель",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "geomech_model",
+            "label": "Нужна геомеханическая модель НДС",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "drilling_window",
+            "label": "Нужен расчёт окна бурения",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Исходные данные",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Скважинные данные и ГИС",
+              "РИГИС и петрофизическая модель",
+              "Керн и лабораторные исследования",
+              "ГДИС / ПГИ",
+              "PVT",
+              "Сейсмические кубы / инверсия",
+              "Проектно-техническая документация",
+              "3D геологическая модель Petrel/RMS",
+              "Данные по ранее выполненным ГРП"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Начало",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Окончание",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы",
+        "weight": 20,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Состав работ",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Концепт геологии",
+              "Секторная геологическая модель",
+              "Интеграция данных для геомеханики",
+              "Секторная геомеханическая модель",
+              "Расчёт рисков бурения",
+              "Формирование подходов к ГРП",
+              "Полевое сопровождение ГРП"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Документация",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Результаты",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "DOCX",
+              "PDF",
+              "PPTX",
+              "XLSX",
+              "Petrel",
+              "Eclipse"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Концепт геологии",
+      "Секторная геологическая модель",
+      "Интеграция данных для геомеханики",
+      "Секторная геомеханическая модель",
+      "Формирование подходов к ГРП"
+    ],
+    "recommended_source_data": [
+      "Скважинные данные и ГИС",
+      "РИГИС и петрофизическая модель",
+      "Керн и лабораторные исследования",
+      "Сейсмические кубы / инверсия",
+      "3D геологическая модель Petrel/RMS",
+      "Данные по ранее выполненным ГРП"
+    ],
+    "rules": [
+      {
+        "id": "REQ-OBJECT",
+        "severity": "blocker",
+        "message": "Не указан объект работ.",
+        "kind": "required",
+        "field": "object_name"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 7
+  },
+  {
+    "id": "geology_concept",
+    "name": "Переобработка и комплексная интерпретация материалов сейсморазведочных работ МОГТ 3D",
+    "aliases": [
+      "концепт геологии",
+      "переобработка сейсмики",
+      "МОГТ 3D",
+      "PP PS",
+      "сейсморазведка 3D"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «ТЗ Концепт геологии.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "ТЗ Концепт геологии.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Цели интерпретации",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "goal",
+            "label": "Цели работ",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "object_name",
+            "label": "Месторождение / площадь",
+            "type": "text",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "survey",
+        "title": "Параметры сейсмических данных",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "survey_type",
+            "label": "Тип данных",
+            "type": "select",
+            "required": true,
+            "options": [
+              "3D морская",
+              "3D наземная",
+              "2D+3D",
+              "Другое"
+            ]
+          },
+          {
+            "key": "wave_fields",
+            "label": "Волновые поля",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "PP",
+              "PS"
+            ]
+          },
+          {
+            "key": "record_length",
+            "label": "Длина записи, с",
+            "type": "number",
+            "required": false
+          },
+          {
+            "key": "sampling_ms",
+            "label": "Шаг дискретизации, мс",
+            "type": "number",
+            "required": false
+          },
+          {
+            "key": "area_km2",
+            "label": "Площадь, км²",
+            "type": "number",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "processing",
+        "title": "Граф обработки",
+        "weight": 20,
+        "fields": [
+          {
+            "key": "processing_scope",
+            "label": "Необходимые блоки обработки",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Препроцессинг",
+              "Калибровка геофон-гидрофон",
+              "Подавление помех",
+              "Подавление кратных",
+              "Регуляризация",
+              "Скоростной анализ",
+              "Временная миграция",
+              "Глубинная миграция",
+              "Динамическая интерпретация",
+              "Инверсия / атрибутный анализ"
+            ]
+          },
+          {
+            "key": "amplitude_preserving",
+            "label": "Сохранение истинного соотношения амплитуд",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "interpretation_control",
+            "label": "Интерпретационный контроль Исполнителя",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные материалы",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Передаваемые данные",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Полевые данные",
+              "SPS / геометрия",
+              "Навигация / батиметрия",
+              "Скважинные данные и ВСП",
+              "Скоростная модель",
+              "Предыдущая обработка / интерпретация",
+              "Геологическая модель"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Начало",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Окончание",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Препроцессинг",
+              "Сигнальная обработка PP",
+              "Сигнальная обработка PS",
+              "Скоростная модель",
+              "Глубинная миграция",
+              "Постмиграционная обработка",
+              "Структурная интерпретация",
+              "Динамическая интерпретация"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Форматы результатов",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Ожидаемые результаты",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "SEG-Y",
+              "ASCII",
+              "PDF",
+              "PPTX",
+              "XLSX"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Препроцессинг",
+      "Сигнальная обработка PP",
+      "Сигнальная обработка PS",
+      "Скоростная модель",
+      "Глубинная миграция",
+      "Структурная интерпретация",
+      "Динамическая интерпретация"
+    ],
+    "recommended_source_data": [
+      "Полевые данные",
+      "SPS / геометрия",
+      "Скважинные данные и ВСП",
+      "Предыдущая обработка / интерпретация"
+    ],
+    "rules": [
+      {
+        "id": "REQ-WAVES",
+        "severity": "high",
+        "message": "Не указаны обрабатываемые волновые поля PP/PS.",
+        "kind": "required",
+        "field": "wave_fields"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 8
+  },
+  {
+    "id": "facilities_concept",
+    "name": "Концепт обустройства / комплексный продукт инжиниринга",
+    "aliases": [
+      "концепт обустройства",
+      "CAPEX OPEX",
+      "обустройство месторождения",
+      "эвакуация продукции"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «ТЗ Концепт обустройства.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "ТЗ Концепт обустройства.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Цель и границы",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "goal",
+            "label": "Цель работ",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "object_name",
+            "label": "Месторождение",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "boundary",
+            "label": "Границы проектирования",
+            "type": "textarea",
+            "required": true,
+            "placeholder": "Например: от устья скважин до точки сдачи УВ"
+          }
+        ]
+      },
+      {
+        "key": "systems",
+        "title": "Системы обустройства",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "facility_systems",
+            "label": "Системы в периметре",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "Сбор продукции скважин",
+              "Подготовка газа",
+              "Подготовка ЖУВ",
+              "Подтоварная вода",
+              "Внешний транспорт газа / ЖУВ",
+              "Энергоснабжение",
+              "Вспомогательная инфраструктура"
+            ]
+          },
+          {
+            "key": "evacuation_scenarios",
+            "label": "Количество сценариев эвакуации продукции",
+            "type": "number",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "cost",
+        "title": "Стоимостной инжиниринг",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "capex_required",
+            "label": "Расчёт CAPEX",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "opex_required",
+            "label": "Расчёт OPEX",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "investment_reserve",
+            "label": "Расчёт инвестиционного резерва",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "benchmarking",
+            "label": "Бенчмаркинг по объектам-аналогам",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "estimate_basis",
+            "label": "База оценки стоимости",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Объекты-аналоги",
+              "Факт закупок прошлых лет",
+              "Сметно-нормативная база",
+              "Комбинированный подход"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "models",
+        "title": "Инженерные модели",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "engineering_models",
+            "label": "Необходимые расчёты / ПО",
+            "type": "multiselect",
+            "required": false,
+            "options": [
+              "PipeSim — гидравлика",
+              "Aspen Hysys — подготовка нефти/газа/воды",
+              "Energy CS — электроснабжение",
+              "ЭРА.ИСКРА — сводная модель"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Начало",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Окончание",
+            "type": "date",
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы",
+        "weight": 20,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Актуализация концепции обустройства",
+              "Стоимостной инжиниринг CAPEX/OPEX",
+              "Проработка сценариев эвакуации продукции",
+              "Инжиниринговое сопровождение проекта"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Результаты",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Результаты и модели",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "PDF",
+              "PPTX",
+              "XLSX"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Актуализация концепции обустройства",
+      "Стоимостной инжиниринг CAPEX/OPEX",
+      "Проработка сценариев эвакуации продукции",
+      "Инжиниринговое сопровождение проекта"
+    ],
+    "recommended_source_data": [],
+    "rules": [
+      {
+        "id": "REQ-OBJECT",
+        "severity": "blocker",
+        "message": "Не указано месторождение.",
+        "kind": "required",
+        "field": "object_name"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 9
+  },
+  {
+    "id": "high_risk_support",
+    "name": "Сопровождение инженерных работ и высокорисковых операций / управление содержанием крупных проектов",
+    "aliases": [
+      "сопровождение инженерных работ",
+      "высокорисковые операции",
+      "инженерное сопровождение"
+    ],
+    "description": "Форма конструктора создана по исходному образцу «ТЗ Сопровождение инженерных работ и высокорисковых операций.docx». Итоговый DOCX формируется на его основе.",
+    "source_file": "ТЗ Сопровождение инженерных работ и высокорисковых операций.docx",
+    "sections": [
+      {
+        "key": "document_details",
+        "title": "Реквизиты документа",
+        "weight": 0,
+        "fields": [
+          {
+            "key": "customer_full_name",
+            "label": "Полное наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "customer_short_name",
+            "label": "Краткое наименование Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: ООО «...»"
+          },
+          {
+            "key": "order_number",
+            "label": "Номер Заказа",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "order_date",
+            "label": "Дата Заказа",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "contract_number",
+            "label": "Номер Договора",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contract_date",
+            "label": "Дата Договора",
+            "type": "date",
+            "required": false
+          },
+          {
+            "key": "document_work_location",
+            "label": "Город / место выполнения работ",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "customer_signatory_position",
+            "label": "Должность подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Например: директор департамента"
+          },
+          {
+            "key": "customer_signatory_name",
+            "label": "ФИО подписанта Заказчика",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          },
+          {
+            "key": "contractor_short_name",
+            "label": "Краткое наименование Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Можно оставить пустым — подставится выбранный подрядчик"
+          },
+          {
+            "key": "contractor_signatory_position",
+            "label": "Должность подписанта Исполнителя",
+            "type": "text",
+            "required": false
+          },
+          {
+            "key": "contractor_signatory_name",
+            "label": "ФИО подписанта Исполнителя",
+            "type": "text",
+            "required": false,
+            "placeholder": "Фамилия И.О."
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "title": "Цель сопровождения",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "goal",
+            "label": "Цель",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "service_direction",
+            "label": "Направление сопровождения",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Инженерное сопровождение",
+              "Высокорисковая операция",
+              "Управление содержанием / ИСР",
+              "Экспертно-методическая поддержка"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "scope",
+        "title": "Объект и объем",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "object_name",
+            "label": "Объект / проект",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "work_scope",
+            "label": "Описание периметра",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "pilot_projects_count",
+            "label": "Количество объектов / пилотных проектов",
+            "type": "number",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "risks",
+        "title": "Риски и формат участия",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "risk_categories",
+            "label": "Категории рисков",
+            "type": "multiselect",
+            "required": false,
+            "options": [
+              "Технологические",
+              "Промышленная безопасность",
+              "Сроки",
+              "Качество исходных данных",
+              "Изменение содержания",
+              "Иное"
+            ]
+          },
+          {
+            "key": "site_visit",
+            "label": "Требуется выезд на объект",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "key": "subcontract_allowed",
+            "label": "Допускается субподряд",
+            "type": "boolean",
+            "required": false
+          }
+        ]
+      },
+      {
+        "key": "schedule",
+        "title": "Сроки",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "start_date",
+            "label": "Начало",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "end_date",
+            "label": "Окончание",
+            "type": "date",
+            "required": true
+          },
+          {
+            "key": "report_frequency",
+            "label": "Периодичность отчетности",
+            "type": "select",
+            "required": false,
+            "options": [
+              "По этапу",
+              "Ежемесячно",
+              "Еженедельно",
+              "По запросу"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "stages",
+        "title": "Этапы",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "selected_stages",
+            "label": "Этапы",
+            "type": "stage_select",
+            "required": true,
+            "options": [
+              "Сбор и анализ исходных данных",
+              "Разработка формата / справочников",
+              "Заполнение на пилотных проектах",
+              "Экспертная проверка решений",
+              "Фиксация замечаний и доработок",
+              "Информационный отчет"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "source_data",
+        "title": "Исходные данные",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "source_data",
+            "label": "Исходные материалы",
+            "type": "multiselect",
+            "required": false,
+            "options": [
+              "Проектная документация",
+              "Производственные данные",
+              "Регламенты / НМД",
+              "Материалы предыдущих этапов",
+              "История инцидентов"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "results",
+        "title": "Документация",
+        "weight": 15,
+        "fields": [
+          {
+            "key": "deliverables",
+            "label": "Ожидаемые результаты",
+            "type": "textarea",
+            "required": true
+          },
+          {
+            "key": "output_formats",
+            "label": "Форматы",
+            "type": "multiselect",
+            "required": true,
+            "options": [
+              "DOCX",
+              "PDF",
+              "PPTX",
+              "XLSX"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "commercial",
+        "title": "Коммерческие параметры",
+        "weight": 10,
+        "fields": [
+          {
+            "key": "planned_amount",
+            "label": "Плановая сумма, ₽",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "price_basis",
+            "label": "Основание плановой суммы",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Бюджет Заказчика",
+              "Исторический аналог",
+              "Расчёт по расценкам",
+              "Экспертная оценка",
+              "Не определено"
+            ]
+          },
+          {
+            "key": "vat_mode",
+            "label": "НДС",
+            "type": "select",
+            "required": false,
+            "options": [
+              "Включая НДС",
+              "Без НДС",
+              "Не применимо / не определено"
+            ]
+          }
+        ]
+      }
+    ],
+    "default_stages": [
+      "Сбор и анализ исходных данных",
+      "Разработка формата / справочников",
+      "Заполнение на пилотных проектах",
+      "Экспертная проверка решений",
+      "Информационный отчет"
+    ],
+    "recommended_source_data": [
+      "Проектная документация",
+      "Производственные данные",
+      "Регламенты / НМД"
+    ],
+    "rules": [
+      {
+        "id": "REQ-SCOPE",
+        "severity": "high",
+        "message": "Не описан периметр сопровождения.",
+        "kind": "required",
+        "field": "work_scope"
+      },
+      {
+        "id": "DATE-RANGE",
+        "severity": "high",
+        "message": "Некорректные сроки выполнения.",
+        "kind": "date_order",
+        "start": "start_date",
+        "end": "end_date"
+      }
+    ],
+    "source_mode": "docx_template",
+    "sort_order": 10
+  }
+]

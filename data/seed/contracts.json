@@ -1,0 +1,102 @@
+[
+  {
+    "contract_id": "03eabe2b0581d",
+    "contract_number": "001-ГНЗ-НТЦ-Д/ГНЗ",
+    "company_id": "0b692654f12d7"
+  },
+  {
+    "contract_id": "0bde577cd1b1b",
+    "contract_number": "002-МНГ-НТЦ-Д/ВГС",
+    "company_id": "0c57d96791fe6"
+  },
+  {
+    "contract_id": "0a13738281db2",
+    "contract_number": "003-АНГ-НТЦ-Д/ВГС",
+    "company_id": "09b12ff3b128e"
+  },
+  {
+    "contract_id": "07f28c9a47013",
+    "contract_number": "004-ВСТ-НТЦ-Д/ВГС",
+    "company_id": "08b1ba63df4a4"
+  },
+  {
+    "contract_id": "0bb42723a6b06",
+    "contract_number": "005-ГНР-НТЦ-Д",
+    "company_id": "0f63f725ae04c"
+  },
+  {
+    "contract_id": "0e686e5a649f7",
+    "contract_number": "006-ГНС-НТЦ-Д/ВГС",
+    "company_id": "08bfa09e9ac22"
+  },
+  {
+    "contract_id": "02f03dee3621c",
+    "contract_number": "007-ГНЯ-НТЦ-Д/ГНЯ",
+    "company_id": "04234cd77ddec"
+  },
+  {
+    "contract_id": "0e490c3d53e2b",
+    "contract_number": "008-ГТП-НТЦ-Д/ВГС",
+    "company_id": "060c84e7ab514"
+  },
+  {
+    "contract_id": "0cb259e1414e9",
+    "contract_number": "009-МНГ-НТЦ-Д/ВГС",
+    "company_id": "0c57d96791fe6"
+  },
+  {
+    "contract_id": "0657eb6f569ae",
+    "contract_number": "010-МНГ-НТЦ-Д/ВГС",
+    "company_id": "0c57d96791fe6"
+  },
+  {
+    "contract_id": "0af99c6a5d88c",
+    "contract_number": "011-МНГ-НТЦ-Д/ВГС",
+    "company_id": "0c57d96791fe6"
+  },
+  {
+    "contract_id": "0e8f0bc44362a",
+    "contract_number": "012-МНГ-НТЦ-Д/ВГС",
+    "company_id": "0c57d96791fe6"
+  },
+  {
+    "contract_id": "0528f022f9ed7",
+    "contract_number": "013-МСХ-НТЦ-Д/ВГС",
+    "company_id": "0a7656c8002f3"
+  },
+  {
+    "contract_id": "0e28c1cee5215",
+    "contract_number": "014-МСХ-НТЦ-Д/ВГС",
+    "company_id": "0a7656c8002f3"
+  },
+  {
+    "contract_id": "0a365bd23e9b6",
+    "contract_number": "015-МСХ-НТЦ-Д/ВГС",
+    "company_id": "0a7656c8002f3"
+  },
+  {
+    "contract_id": "0b71833151af8",
+    "contract_number": "016-МСХ-НТЦ-Д/ВГС",
+    "company_id": "0a7656c8002f3"
+  },
+  {
+    "contract_id": "056b9715c9bd0",
+    "contract_number": "017-ННГ-НТЦ-Д/ГНН",
+    "company_id": "0ddc5d9cce269"
+  },
+  {
+    "contract_id": "0ab94c32f79e0",
+    "contract_number": "018-НТЦ-ГНШ-Р",
+    "company_id": "00e8d2c091b53"
+  },
+  {
+    "contract_id": "03672d5ec2301",
+    "contract_number": "019-ОРН-НТЦ-Д",
+    "company_id": "07e43d894617c"
+  },
+  {
+    "contract_id": "07884d2367f6b",
+    "contract_number": "020-ХНТ-НТЦ-Д/ГНХ",
+    "company_id": "0afa6025f1260"
+  }
+]

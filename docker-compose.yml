@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: prostor-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-prostor}
+      POSTGRES_USER: ${POSTGRES_USER:-prostor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prostor}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-prostor} -d ${POSTGRES_DB:-prostor}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: prostor-api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://prostor:prostor@postgres:5432/prostor}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3.5:9b}
+      DATA_DIR: /app/data
+      GENERATED_DIR: /app/generated
+      DB_DIR: /app/db
+      AUTO_SEED: ${AUTO_SEED:-true}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    volumes:
+      - generated_docs:/app/generated
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/health"]
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 20
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: prostor-web
+    ports:
+      - "8088:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  generated_docs:
